@@ -36,10 +36,10 @@ window.WJ_CONFIG = {
    */
   promo: {
     show: true,
-    title: 'Black Friday Sale',
+    title: 'Christmas Sale',
     text: '20% off everything',
-    code: 'BLACKFRIDAY20',
-    starts: '2026-11-01',  // first day of the sale (YYYY-MM-DD)
-    ends: '2026-12-07'     // last day of the sale
+    code: 'xmas2026',
+    starts: '2026-12-08',  // first day of the sale (YYYY-MM-DD)
+    ends: '2026-12-26'     // last day of the sale
   }
 };
