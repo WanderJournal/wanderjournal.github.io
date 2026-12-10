@@ -1,21 +1,22 @@
 /* =============================================================
    Wander Journal — site styles
    Colours and fonts live in :root below — change them there.
+   The original look is archived in archive/original-design/.
    ============================================================= */
 :root {
-  --beige: #E3DCCF;        /* header, footer, buttons, ribbons */
-  --paper: #FAFAFA;        /* page sections */
+  --beige: #f7e6e3;        /* header, footer, buttons, ribbons */
+  --paper: #fffdfb;        /* page sections */
   --white: #FFFFFF;
-  --ink: #1A1A1A;          /* main text */
-  --muted: #525252;        /* prices, secondary text, Buy Now button */
-  --line: #324158;         /* thin grid lines on the About page */
-  --rule: #D9D6CF;         /* light dividers */
-  --on-beige: #1A1A1A;     /* text on beige buttons (the Wix site used #FAFAFA) */
+  --ink: #34262c;          /* main text */
+  --muted: #5b4a52;        /* prices, secondary text, Buy Now button */
+  --line: #e6d6dc;         /* thin grid lines on the About page */
+  --rule: #eadfe3;         /* light dividers */
+  --on-beige: #34262c;     /* text on beige buttons (the Wix site used #FAFAFA) */
   --error: #A4262C;
 
   /* Apple devices get real Avenir; everyone else gets Nunito Sans (closest free match) */
   --font-body: "Questrial", "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Avenir", "Avenir Next", "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-brand: "Questrial", "Helvetica Neue", Arial, sans-serif;
 
   --header-h: 166px;
@@ -302,4 +303,82 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
+}
+
+/* ===== 2026 pastel redesign: shared look for every page (the home page adds assets/css/home.css) ===== */
+body { background: var(--paper); line-height: 1.65; }
+h1, h2, h3 { font-weight: 400; font-variation-settings: "SOFT" 100; letter-spacing: -.015em; }
+:focus-visible { outline: 3px solid #d9637f; outline-offset: 3px; }
+
+/* Keep the footer at the bottom on short pages */
+body { display: flex; flex-direction: column; min-height: 100vh; }
+body > main, body > .site { flex: 1 0 auto; }
+
+/* Header */
+.announcement { padding: 10px 20px; background: #f4cfd8; color: var(--ink); font-size: 15px; letter-spacing: 0; }
+.announcement strong { display: inline-block; margin: 0 3px; padding: 0 9px; border: 1px dashed #34262c80; border-radius: 6px; background: #ffffff8c; color: var(--ink); line-height: 1.5; letter-spacing: .08em; }
+.xmas .announcement { background: #23402f; color: #fbf3e4; }
+.xmas .announcement strong { border-color: #e3c07f; background: none; color: #f6dca2; }
+.header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; min-height: 0; padding: 14px 5.5%; }
+.brand { gap: 12px; color: var(--ink); }
+.brand img { width: 46px; }
+.brand-name { font-family: var(--font-brand); font-size: 21px; letter-spacing: 0; text-transform: none; }
+.brand-name span { display: inline; }
+.brand-name span + span { margin-left: .28em; }
+.main-nav ul { flex-wrap: wrap; gap: 4px 28px; }
+.main-nav a { padding: 10px 0; border-bottom: 0; color: var(--ink); font-size: 17px; }
+.main-nav a:hover, .main-nav a[aria-current="page"] { border-bottom: 0; text-decoration: underline; text-underline-offset: 6px; }
+.nav-toggle, .social-rail { display: none !important; }
+
+/* Buttons */
+.btn { min-height: 50px; min-width: 0; padding: 0 28px; border-radius: 999px; font-family: var(--font-body); font-size: 16px; letter-spacing: 0; transition: background-color .2s, color .2s, transform .2s, opacity .2s; }
+.btn-beige, .btn-dark { background: var(--ink); color: #fff; }
+.btn-beige:hover, .btn-dark:hover { background: #56404a; color: #fff; transform: translateY(-2px); }
+.btn-beige[aria-disabled="true"]:hover, .btn-dark[aria-disabled="true"]:hover { background: var(--ink); color: #fff; transform: none; }
+.ribbon { padding: 0 12px; border-radius: 999px; background: #f6d6dd; color: var(--ink); font-family: var(--font-body); font-size: 13px; }
+
+/* Cards and shop */
+.card-media { border-radius: 12px; background: #f7eeec; }
+.product-card h3, .shop-card h2 { font-family: var(--font-display); font-size: 21px; }
+.shop-head h1 { font-size: 44px; line-height: 1.1; }
+.sort select { border-bottom-color: #cdbcc4; }
+
+/* Product pages */
+.gallery-main { overflow: hidden; border-color: #efe4e6; border-radius: 12px; }
+.gallery-thumbs button { border-radius: 8px; overflow: hidden; }
+.product-details h1 { font-family: var(--font-display); font-size: 38px; line-height: 1.1; }
+.info summary { font-family: var(--font-display); }
+.info-body, .product-description, .legal-inner { font-family: var(--font-body); }
+.product-description h2 { font-size: 22px; }
+
+/* About, contact and the policy pages */
+.about-intro h1, .contact-info h1, .legal h1 { font-size: 52px; line-height: 1.1; }
+.eyebrow { font-family: var(--font-body); color: var(--muted); }
+.story-text h2 { font-size: 34px; }
+.contact-card { border-bottom: 0; border-radius: 16px; box-shadow: 0 30px 70px -34px #4a2f3a66; }
+.field input, .field textarea { border-color: #cdbcc4; border-radius: 10px; }
+.message h1 { font-size: 46px; line-height: 1.1; }
+
+/* Sale popup */
+.promo { border-radius: 18px; background: var(--paper); }
+.promo-code { border-color: #c89b4f; border-radius: 10px; }
+.promo-copy { border-radius: 999px; background: #f6d6dd; color: var(--ink); }
+.promo-copy:hover { background: var(--ink); color: #fff; }
+
+/* Footer */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding: 30px 5.5% 36px; background: var(--ink); color: #fff; font-size: 15px; line-height: 1.6; text-align: left; }
+.site-footer a { color: #fff; }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; }
+.linkish { min-height: 44px; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; }
+.linkish:hover, .footer-links a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+@media (max-width: 900px) {
+  .header-inner { padding: 12px 5.5%; }
+  .main-nav { position: static; display: block; border-top: 0; background: none; }
+  .main-nav ul { flex-direction: row; padding: 0; gap: 2px 24px; }
+  .main-nav a { display: inline-block; padding: 8px 0; font-size: 17px; }
+}
+@media (max-width: 760px) {
+  .about-intro h1, .contact-info h1, .legal h1, .shop-head h1 { font-size: 38px; }
+  .product-details h1 { font-size: 30px; }
 }

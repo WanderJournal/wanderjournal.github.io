@@ -220,11 +220,16 @@
 
   if (saleIsOn()) {
     var saleText = promo.text || 'Sale';
+    var codeText = String(promo.code).toUpperCase();   // Stripe codes aren't case-sensitive
+    // A Christmas sale also switches on the Christmas look (snow, garland, green banner)
+    if (/christmas|xmas/i.test((promo.title || '') + ' ' + promo.code) && !/[?&]plain\b/.test(window.location.search)) {
+      document.documentElement.classList.add('xmas');
+    }
     var bar = document.querySelector('[data-announcement]');
     if (bar) {
       var usual = bar.textContent;
       var codeTag = document.createElement('strong');
-      codeTag.textContent = promo.code;
+      codeTag.textContent = codeText;
       bar.textContent = (promo.title ? promo.title + ': ' : '') + saleText + ' with code ';
       bar.appendChild(codeTag);
       bar.appendChild(document.createTextNode(' · ' + usual));
@@ -234,8 +239,10 @@
     var seen = false;
     try { seen = window.localStorage.getItem(seenKey) === '1'; } catch (err) { /* storage blocked */ }
 
+    // The home page shows the code in its hero during the Christmas look, so it skips the popup there
+    var quiet = document.querySelector('[data-no-popup]') && document.documentElement.classList.contains('xmas');
     var dialog = document.createElement('dialog');
-    if ((previewSale || !seen) && typeof dialog.showModal === 'function') {
+    if ((previewSale || !seen) && !quiet && typeof dialog.showModal === 'function') {
       dialog.className = 'promo';
       dialog.setAttribute('aria-labelledby', 'promo-title');
       dialog.innerHTML =
@@ -250,7 +257,7 @@
         '</div>';
       dialog.querySelector('#promo-title').textContent = promo.title || saleText;
       dialog.querySelector('.promo-text').textContent = promo.title ? saleText : '';
-      dialog.querySelector('[data-promo-code]').textContent = promo.code;
+      dialog.querySelector('[data-promo-code]').textContent = codeText;
 
       var note = 'Free shipping Australia-wide.';
       if (promo.ends) {
@@ -262,7 +269,7 @@
       var copyButton = dialog.querySelector('.promo-copy');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         copyButton.addEventListener('click', function () {
-          navigator.clipboard.writeText(promo.code).then(function () { copyButton.textContent = 'Copied'; }, function () {});
+          navigator.clipboard.writeText(codeText).then(function () { copyButton.textContent = 'Copied'; }, function () {});
         });
       } else {
         copyButton.hidden = true;

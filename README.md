@@ -11,8 +11,17 @@ A rebuild of your Wix site in plain HTML/CSS/JS, with Stripe checkout. It has no
 | `thank-you.html` | Page customers see after paying |
 | `assets/js/config.js` | **The only file you need to edit**: Stripe links and contact form settings |
 | `assets/css/styles.css` | Colours and fonts (set at the top) |
+| `assets/css/home.css`, `assets/js/home.js` | The home page's design and animations (intro, product film, flip-through, colour picker) |
+| `assets/img/home/` | Cut-out product photos, journal pages and textures used by the home page |
+| `archive/original-design/` | A copy of the original design, kept for reference (not linked from the site and not indexed) |
 | `assets/img/` | Your photos, resized for the web |
 | `product-page/`, `category/`, `contact-10.html`, `general-8.html`, `cart-page.html` | Redirect old Wix links to the new pages |
+
+**Christmas look:** while a sale in `config.js` is running and its title or code mentions Christmas (or Xmas), every page gets the green sale banner. The home page also gets snow, a garland, the gift-tag code box and the sale prices on the shop cards. Outside the sale dates the site goes back to the plain pastel design by itself. Add `?preview-sale` to an address to see the Christmas look early, or `?plain` to see the plain design during the sale.
+
+**Intro:** the gold logo animation plays once per visit. It's skipped for visitors who ask their device for reduced motion. **Replay intro** in the home page footer plays it again.
+
+**Old design:** the previous look is archived at `/archive/original-design/`, and the exact files are on the git branch `archive/original-design`.
 
 **Preview it locally:** double-click `index.html`. Until you add the Stripe links, the Buy buttons show "Coming soon".
 
